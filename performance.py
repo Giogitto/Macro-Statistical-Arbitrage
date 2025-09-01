@@ -220,7 +220,7 @@ def performance(
         ptf_cum = pd.Series([1], index=[start])
         ptf_cum = pd.concat([ptf_cum, np.cumprod(returns[returns.index > start] + 1)])
         ptf_cum.plot(figsize=(12, 5), color=color, label=label)
-        if label.startswith('_'):
+        if label is None or label.startswith('_'):
             pass
         else:
             plt.legend()
